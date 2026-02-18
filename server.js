@@ -11,26 +11,13 @@ const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 
-// Swagger definition
-const swaggerOptions = {
-    definition: {
-        openapi: '3.0.0',
-        info: {
-            title: 'Pokemon API',
-            version: '1.0.0',
-            description: 'API de gestion de Pokemons avec Express.js et MySQL',
-        },
-        servers: [
-            {
-                url: `http://localhost:${PORT}`,
-                description: 'Serveur local',
-            },
-        ],
-    },
-    apis: ['./routes/*.js'], // files containing annotations as above
-};
+import swaggerDocs from './config/swagger.js';
 
-const swaggerDocs = swaggerJsdoc(swaggerOptions);
+// Swagger routes
+app.get('/api-docs.json', (req, res) => {
+    res.setHeader('Content-Type', 'application/json');
+    res.send(swaggerDocs);
+});
 app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(swaggerDocs));
 
 // Routes

@@ -1,18 +1,13 @@
-CREATE DATABASE IF NOT EXISTS `sw_exercices` CHARACTER SET = 'utf8mb4' COLLATE = 'utf8mb4_unicode_ci';
-
-USE `sw_exercices`;
-
-DROP TABLE IF EXISTS `pokemon`;
-CREATE TABLE `pokemon` (
-  `id` int auto_increment,
-  `nom` varchar(64) DEFAULT NULL,
-  `type_primaire` varchar(16) DEFAULT NULL,
-  `type_secondaire` varchar(8) DEFAULT NULL,
-  `pv` int(11) DEFAULT NULL,
-  `attaque` int(11) DEFAULT NULL,
-  `defense` int(11) DEFAULT NULL,
-  primary key (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+DROP TABLE IF EXISTS pokemon;
+CREATE TABLE pokemon (
+  id SERIAL PRIMARY KEY,
+  nom VARCHAR(64) DEFAULT NULL,
+  type_primaire VARCHAR(16) DEFAULT NULL,
+  type_secondaire VARCHAR(8) DEFAULT NULL,
+  pv INT DEFAULT NULL,
+  attaque INT DEFAULT NULL,
+  defense INT DEFAULT NULL
+);
 
 INSERT INTO pokemon (nom,type_primaire,type_secondaire,pv,attaque,defense) VALUES
 	 ('Bulbasaur','Grass','Poison',45,49,49),

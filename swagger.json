@@ -7,6 +7,10 @@
   },
   "servers": [
     {
+      "url": "https://pokem-og8m.onrender.com",
+      "description": "Serveur de production"
+    },
+    {
       "url": "http://localhost:3000",
       "description": "Serveur local"
     }
